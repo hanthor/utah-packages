@@ -57,6 +57,7 @@ spec:
         # Direct-upstream fetch + SHA-512/signature verification, fail
         # closed -- same gate as build-stage.yml, Hummingbird's Gorget
         # equivalent. A recipe without a source lock cannot build.
+        command -v python3 >/dev/null || dnf install -y python3
         mkdir -p work/sources work/reports work/result work/prior
         python3 tools/source_pipeline.py "$PACKAGE" \
           --output work/sources --report-dir work/reports
@@ -74,6 +75,7 @@ spec:
         # Same env/mount contract as build-stage.yml's hermetic lane.
         # FACTORY_REPO is unset in the trial: no prior-stage repo, the
         # three trial packages have no in-set BuildRequires.
+        command -v python3 >/dev/null || dnf install -y python3
         DIST_BUMP="$(python3 tools/dist_bump.py "$PACKAGE")"
         BOOTSTRAP_IMAGE="$(tr -d '[:space:]' < config/buildroot-image)"
         export DIST_BUMP BOOTSTRAP_IMAGE
