@@ -1,0 +1,130 @@
+# Konflux trial RPM task: Hummingbird-shaped, utah-packages-native.
+#
+# Hummingbird builds RPMs with ci/build_rpms.sh (mock, hermetic) inside a
+# Konflux container. utah-packages already has the same mechanism as
+# tools/hermetic_build.sh + tools/mock_config.py (Fedora 44 +
+# public-hummingbird by priority), so this task calls those instead of
+# porting build_rpms.sh. See konflux-trial ALIGNMENT.md.
+#
+# Privilege note: the build step is privileged (mock chroot + podman
+# bootstrap inside the step), same as `docker run --privileged` in
+# .github/workflows/build-stage.yml today. Scope: this task, tenant
+# namespace only. This is the host-isolation review point on karnataka.
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: build-rpm-package
+spec:
+  description: >-
+    Fetch+verify upstream source, hermetic mock build, push RPMs as an
+    OCI artifact. Emits IMAGE_URL/IMAGE_DIGEST for Integration Service
+    snapshots and Tekton Chains signing.
+  params:
+    - name: PACKAGE
+      description: Source package name (packages/<PACKAGE>/)
+    - name: OUTPUT_IMAGE
+      description: OCI repository to push to, without tag
+    - name: IMAGE_TAG
+      description: Tag for the artifact (git revision)
+      default: latest
+    - name: GIT_URL
+      description: Source repository URL (Chains provenance)
+      default: ""
+    - name: GIT_COMMIT
+      description: Source commit (Chains provenance)
+      default: ""
+  workspaces:
+    - name: source
+      description: PaC checkout of the fork
+  results:
+    - name: IMAGE_URL
+    - name: IMAGE_DIGEST
+    - name: CHAINS-GIT_URL
+    - name: CHAINS-GIT_COMMIT
+  steps:
+    # Step image pin mirrors config/buildroot-image at draft time
+    # (2026-12-11). The build itself reads the pin from the checkout;
+    # refresh this pin when refresh-buildroot.yml moves it.
+    - name: fetch-source
+      image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
+      workingDir: $(workspaces.source.path)
+      env:
+        - name: PACKAGE
+          value: $(params.PACKAGE)
+      script: |
+        #!/bin/bash
+        set -euo pipefail
+        # Direct-upstream fetch + SHA-512/signature verification, fail
+        # closed -- same gate as build-stage.yml, Hummingbird's Gorget
+        # equivalent. A recipe without a source lock cannot build.
+        mkdir -p work/sources work/reports work/result work/prior
+        python3 tools/source_pipeline.py "$PACKAGE" \
+          --output work/sources --report-dir work/reports
+    - name: build
+      image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
+      workingDir: $(workspaces.source.path)
+      securityContext:
+        privileged: true
+      env:
+        - name: PACKAGE
+          value: $(params.PACKAGE)
+      script: |
+        #!/bin/bash
+        set -euo pipefail
+        # Same env/mount contract as build-stage.yml's hermetic lane.
+        # FACTORY_REPO is unset in the trial: no prior-stage repo, the
+        # three trial packages have no in-set BuildRequires.
+        DIST_BUMP="$(python3 tools/dist_bump.py "$PACKAGE")"
+        BOOTSTRAP_IMAGE="$(tr -d '[:space:]' < config/buildroot-image)"
+        export DIST_BUMP BOOTSTRAP_IMAGE
+        mkdir -p work/containers work/mock
+        ln -sfn "$PWD/work" /work
+        ln -sfn "$PWD/packages" /packages
+        ln -sfn "$PWD/config" /repos
+        ln -sfn "$PWD/tools" /tools
+        ln -sfn "$PWD/work/containers" /var/lib/containers
+        ln -sfn "$PWD/work/mock" /var/lib/mock
+        # lock: mock resolves BuildRequires -> buildroot_lock.json
+        # build: offline mock build from exactly that lock
+        bash /tools/hermetic_build.sh lock
+        bash /tools/hermetic_build.sh build
+        ls -la /work/result
+    - name: push
+      image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
+      workingDir: $(workspaces.source.path)
+      env:
+        - name: PACKAGE
+          value: $(params.PACKAGE)
+        - name: OUTPUT_IMAGE
+          value: $(params.OUTPUT_IMAGE)
+        - name: IMAGE_TAG
+          value: $(params.IMAGE_TAG)
+        - name: GIT_URL
+          value: $(params.GIT_URL)
+        - name: GIT_COMMIT
+          value: $(params.GIT_COMMIT)
+      script: |
+        #!/bin/bash
+        set -euo pipefail
+        # Trial simplification vs Hummingbird's Trusted-Artifacts OCI
+        # image: one oras artifact holding RPMs + lock + logs.
+        dnf -y -q install oras >/dev/null
+        cd work
+        cp hermetic/lock/buildroot_lock.json result/ 2>/dev/null || true
+        cd result
+        ls *.rpm
+        # Internal registry is plain HTTP in-cluster; --plain-http is
+        # trial-only and must not survive a move to a real registry.
+        oras push --plain-http \
+          --artifact-type application/vnd.utah.rpm-bundle.v1 \
+          --annotation "org.opencontainers.image.title=$PACKAGE" \
+          --annotation "org.opencontainers.image.revision=$GIT_COMMIT" \
+          "$OUTPUT_IMAGE:$IMAGE_TAG" \
+          *.rpm:application/x-rpm \
+          buildroot_lock.json:application/json \
+          | tee /tmp/oras-push.log
+        DIGEST="$(grep -oE 'sha256:[0-9a-f]{64}' /tmp/oras-push.log | head -1)"
+        printf '%s' "$OUTPUT_IMAGE:$IMAGE_TAG" > "$(results.IMAGE_URL.path)"
+        printf '%s' "$DIGEST" > "$(results.IMAGE_DIGEST.path)"
+        printf '%s' "$GIT_URL" > "$(results.CHAINS-GIT_URL.path)"
+        printf '%s' "$GIT_COMMIT" > "$(results.CHAINS-GIT_COMMIT.path)"
