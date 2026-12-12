@@ -122,7 +122,7 @@ spec:
           --annotation "org.opencontainers.image.title=$PACKAGE" \
           --annotation "org.opencontainers.image.revision=$GIT_COMMIT" \
           "$OUTPUT_IMAGE:$IMAGE_TAG" \
-          *.rpm:application/x-rpm \
+          ./*.rpm:application/x-rpm \
           buildroot_lock.json:application/json \
           | tee /tmp/oras-push.log
         DIGEST="$(grep -oE 'sha256:[0-9a-f]{64}' /tmp/oras-push.log | head -1)"
