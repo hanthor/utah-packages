@@ -120,7 +120,7 @@ spec:
         args=()
         for f in *.rpm; do args+=("$f:application/x-rpm"); done
         [ -f buildroot_lock.json ] && args+=("buildroot_lock.json:application/json")
-        oras push --plain-http \
+        oras push --insecure \
           --artifact-type application/vnd.utah.rpm-bundle.v1 \
           --annotation "org.opencontainers.image.title=$PACKAGE" \
           --annotation "org.opencontainers.image.revision=$GIT_COMMIT" \
