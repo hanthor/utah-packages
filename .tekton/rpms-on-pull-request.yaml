@@ -65,12 +65,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -165,12 +168,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -265,12 +271,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -365,12 +374,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -465,12 +477,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -565,12 +580,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -665,12 +683,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -765,12 +786,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -865,12 +889,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -965,12 +992,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -1065,12 +1095,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -1165,12 +1198,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -1265,12 +1301,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -1365,12 +1404,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -1465,12 +1507,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -1565,12 +1610,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -1665,12 +1713,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -1765,12 +1816,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -1865,12 +1919,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -1965,12 +2022,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -2065,12 +2125,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -2165,12 +2228,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -2265,12 +2331,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -2365,12 +2434,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -2465,12 +2537,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -2565,12 +2640,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -2665,12 +2743,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -2765,12 +2846,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -2865,12 +2949,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -2965,12 +3052,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -3065,12 +3155,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -3165,12 +3258,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -3265,12 +3361,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -3365,12 +3464,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -3465,12 +3567,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -3565,12 +3670,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -3583,6 +3691,14 @@ spec:
         params:
           - name: PACKAGE
             value: containerd
+          - name: CPU_REQUEST
+            value: "4"
+          - name: MEMORY_REQUEST
+            value: 16Gi
+          - name: CPU_LIMIT
+            value: "8"
+          - name: MEMORY_LIMIT
+            value: 32Gi
           - name: OUTPUT_IMAGE
             value: $(params.output-image)
           - name: IMAGE_TAG
@@ -3665,12 +3781,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -3765,12 +3884,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -3865,12 +3987,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -3965,12 +4090,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -4065,12 +4193,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -4165,12 +4296,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -4265,12 +4399,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -4365,12 +4502,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -4465,12 +4605,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -4565,12 +4708,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -4665,12 +4811,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -4765,12 +4914,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -4865,12 +5017,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -4965,12 +5120,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -5065,12 +5223,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -5165,12 +5326,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -5183,6 +5347,14 @@ spec:
         params:
           - name: PACKAGE
             value: ffmpeg
+          - name: CPU_REQUEST
+            value: "4"
+          - name: MEMORY_REQUEST
+            value: 16Gi
+          - name: CPU_LIMIT
+            value: "8"
+          - name: MEMORY_LIMIT
+            value: 32Gi
           - name: OUTPUT_IMAGE
             value: $(params.output-image)
           - name: IMAGE_TAG
@@ -5265,12 +5437,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -5365,12 +5540,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -5465,12 +5643,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -5565,12 +5746,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -5665,12 +5849,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -5765,12 +5952,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -5865,12 +6055,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -5965,12 +6158,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -6065,12 +6261,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -6165,12 +6364,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -6265,12 +6467,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -6365,12 +6570,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -6465,12 +6673,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -6565,12 +6776,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -6665,12 +6879,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -6765,12 +6982,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -6865,12 +7085,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -6965,12 +7188,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -6983,6 +7209,14 @@ spec:
         params:
           - name: PACKAGE
             value: git
+          - name: CPU_REQUEST
+            value: "4"
+          - name: MEMORY_REQUEST
+            value: 16Gi
+          - name: CPU_LIMIT
+            value: "8"
+          - name: MEMORY_LIMIT
+            value: 32Gi
           - name: OUTPUT_IMAGE
             value: $(params.output-image)
           - name: IMAGE_TAG
@@ -7065,12 +7299,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -7165,12 +7402,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -7265,12 +7505,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -7365,12 +7608,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -7465,12 +7711,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -7565,12 +7814,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -7665,12 +7917,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -7765,12 +8020,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -7865,12 +8123,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -7965,12 +8226,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -8065,12 +8329,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -8165,12 +8432,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -8265,12 +8535,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -8365,12 +8638,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -8383,6 +8659,14 @@ spec:
         params:
           - name: PACKAGE
             value: gnome-shell
+          - name: CPU_REQUEST
+            value: "4"
+          - name: MEMORY_REQUEST
+            value: 16Gi
+          - name: CPU_LIMIT
+            value: "8"
+          - name: MEMORY_LIMIT
+            value: 32Gi
           - name: OUTPUT_IMAGE
             value: $(params.output-image)
           - name: IMAGE_TAG
@@ -8465,12 +8749,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -8565,12 +8852,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -8665,12 +8955,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -8765,12 +9058,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -8865,12 +9161,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -8965,12 +9264,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -9065,12 +9367,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -9165,12 +9470,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -9265,12 +9573,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -9365,12 +9676,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -9465,12 +9779,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -9565,12 +9882,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -9665,12 +9985,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -9765,12 +10088,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -9865,12 +10191,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
@@ -9965,12 +10294,15 @@ spec:
             - name: output
           steps:
             - name: clone
+              computeResources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "2", memory: 4Gi}
               image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
               script: |
                 #!/bin/bash
                 set -euo pipefail
                 dnf -y -q install git >/dev/null
-                git clone "$(params.url)" /tmp/src
+                for attempt in 1 2 3; do git clone "$(params.url)" /tmp/src && break; [ "$attempt" = 3 ] && exit 1; rm -rf /tmp/src; sleep 15; done
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
