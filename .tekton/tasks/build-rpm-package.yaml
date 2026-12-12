@@ -117,13 +117,15 @@ spec:
         ls *.rpm
         # Internal registry is plain HTTP in-cluster; --plain-http is
         # trial-only and must not survive a move to a real registry.
+        args=()
+        for f in *.rpm; do args+=("$f:application/x-rpm"); done
+        [ -f buildroot_lock.json ] && args+=("buildroot_lock.json:application/json")
         oras push --plain-http \
           --artifact-type application/vnd.utah.rpm-bundle.v1 \
           --annotation "org.opencontainers.image.title=$PACKAGE" \
           --annotation "org.opencontainers.image.revision=$GIT_COMMIT" \
           "$OUTPUT_IMAGE:$IMAGE_TAG" \
-          ./*.rpm:application/x-rpm \
-          buildroot_lock.json:application/json \
+          "${args[@]}" \
           | tee /tmp/oras-push.log
         DIGEST="$(grep -oE 'sha256:[0-9a-f]{64}' /tmp/oras-push.log | head -1)"
         printf '%s' "$OUTPUT_IMAGE:$IMAGE_TAG" > "$(results.IMAGE_URL.path)"
