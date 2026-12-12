@@ -96,7 +96,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -196,7 +196,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -296,7 +296,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -396,7 +396,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -496,7 +496,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -596,7 +596,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -696,7 +696,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -796,7 +796,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -896,7 +896,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -996,7 +996,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -1096,7 +1096,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -1196,7 +1196,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -1296,7 +1296,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -1396,7 +1396,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -1496,7 +1496,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -1596,7 +1596,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -1696,7 +1696,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -1796,7 +1796,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -1896,7 +1896,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -1996,7 +1996,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -2096,7 +2096,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -2196,7 +2196,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -2296,7 +2296,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -2396,7 +2396,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -2496,7 +2496,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -2596,7 +2596,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -2696,7 +2696,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -2796,7 +2796,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -2896,7 +2896,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -2996,7 +2996,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -3096,7 +3096,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -3196,7 +3196,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -3296,7 +3296,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -3396,7 +3396,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -3496,7 +3496,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -3596,7 +3596,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -3696,7 +3696,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -3796,7 +3796,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -3896,7 +3896,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -3996,7 +3996,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -4096,7 +4096,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -4196,7 +4196,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -4296,7 +4296,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -4396,7 +4396,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -4496,7 +4496,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -4596,7 +4596,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -4696,7 +4696,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -4796,7 +4796,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -4896,7 +4896,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -4996,7 +4996,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -5096,7 +5096,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -5196,7 +5196,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -5296,7 +5296,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -5396,7 +5396,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -5496,7 +5496,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -5596,7 +5596,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -5696,7 +5696,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -5796,7 +5796,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -5896,7 +5896,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -5996,7 +5996,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -6096,7 +6096,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -6196,7 +6196,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -6296,7 +6296,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -6396,7 +6396,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -6496,7 +6496,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -6596,7 +6596,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -6696,7 +6696,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -6796,7 +6796,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -6896,7 +6896,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -6996,7 +6996,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -7096,7 +7096,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -7196,7 +7196,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -7296,7 +7296,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -7396,7 +7396,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -7496,7 +7496,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -7596,7 +7596,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -7696,7 +7696,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -7796,7 +7796,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -7896,7 +7896,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -7996,7 +7996,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -8096,7 +8096,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -8196,7 +8196,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -8296,7 +8296,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -8396,7 +8396,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -8496,7 +8496,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -8596,7 +8596,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -8696,7 +8696,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -8796,7 +8796,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -8896,7 +8896,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -8996,7 +8996,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -9096,7 +9096,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -9196,7 +9196,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -9296,7 +9296,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -9396,7 +9396,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -9496,7 +9496,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -9596,7 +9596,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -9696,7 +9696,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -9796,7 +9796,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -9896,7 +9896,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
@@ -9996,7 +9996,7 @@ spec:
   workspaces:
     - name: cache
       persistentVolumeClaim:
-        claimName: konflux-build-cache
+        claimName: konflux-build-cache-scratch
     - name: source
       volumeClaimTemplate:
         spec:
