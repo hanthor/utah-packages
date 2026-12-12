@@ -85,7 +85,8 @@ spec:
         command -v python3 >/dev/null || dnf install -y python3
         DIST_BUMP="$(python3 tools/dist_bump.py "$PACKAGE")"
         BOOTSTRAP_IMAGE="$(tr -d '[:space:]' < config/buildroot-image)"
-        export DIST_BUMP BOOTSTRAP_IMAGE
+        BUILDROOT_ICU77="$(python3 -c 'import json,sys;name=sys.argv[1];pkgs=json.loads(open("config/upstream-sources.json").read()).get("packages",[]);entry=next((p for p in pkgs if p.get("name")==name),{});print("true" if entry.get("buildroot_icu77",False) else "false")' "$PACKAGE")"
+        export DIST_BUMP BOOTSTRAP_IMAGE BUILDROOT_ICU77
         mkdir -p work/containers work/mock
         ln -sfn "$PWD/work" /work
         ln -sfn "$PWD/packages" /packages
