@@ -7,16 +7,16 @@
 apiVersion: tekton.dev/v1
 kind: PipelineRun
 metadata:
-  name: plymouth-on-pull-request
+  name: adwaita-icon-theme-on-pull-request
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/plymouth/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/adwaita-icon-theme/**, tools/**, config/**, .tekton/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
     appstudio.openshift.io/application: utah-packages-main
-    appstudio.openshift.io/component: plymouth-main
+    appstudio.openshift.io/component: adwaita-icon-theme-main
 spec:
   params:
     - name: git-url
@@ -24,7 +24,7 @@ spec:
     - name: revision
       value: "{{ revision }}"
     - name: output-image
-      value: "{{ registry }}/default-tenant/plymouth--main"
+      value: "{{ registry }}/default-tenant/adwaita-icon-theme--main"
   pipelineSpec:
     params:
       - name: git-url
@@ -74,7 +74,7 @@ spec:
             workspace: source
         params:
           - name: PACKAGE
-            value: plymouth
+            value: adwaita-icon-theme
           - name: OUTPUT_IMAGE
             value: $(params.output-image)
           - name: IMAGE_TAG
@@ -100,16 +100,16 @@ spec:
 apiVersion: tekton.dev/v1
 kind: PipelineRun
 metadata:
-  name: tuned-on-pull-request
+  name: color-filesystem-on-pull-request
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/tuned/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/color-filesystem/**, tools/**, config/**, .tekton/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
     appstudio.openshift.io/application: utah-packages-main
-    appstudio.openshift.io/component: tuned-main
+    appstudio.openshift.io/component: color-filesystem-main
 spec:
   params:
     - name: git-url
@@ -117,7 +117,7 @@ spec:
     - name: revision
       value: "{{ revision }}"
     - name: output-image
-      value: "{{ registry }}/default-tenant/tuned--main"
+      value: "{{ registry }}/default-tenant/color-filesystem--main"
   pipelineSpec:
     params:
       - name: git-url
@@ -167,7 +167,7 @@ spec:
             workspace: source
         params:
           - name: PACKAGE
-            value: tuned
+            value: color-filesystem
           - name: OUTPUT_IMAGE
             value: $(params.output-image)
           - name: IMAGE_TAG
