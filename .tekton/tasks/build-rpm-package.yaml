@@ -41,6 +41,13 @@ spec:
     - name: IMAGE_DIGEST
     - name: CHAINS-GIT_URL
     - name: CHAINS-GIT_COMMIT
+  volumes:
+    - name: registry-auth
+      secret:
+        secretName: internal-registry-client-auth
+        items:
+          - key: .dockerconfigjson
+            path: config.json
   steps:
     # Step image pin mirrors config/buildroot-image at draft time
     # (2026-12-11). The build itself reads the pin from the checkout;
@@ -105,6 +112,10 @@ spec:
           value: $(params.GIT_URL)
         - name: GIT_COMMIT
           value: $(params.GIT_COMMIT)
+      volumeMounts:
+        - name: registry-auth
+          mountPath: /root/.docker
+          readOnly: true
       script: |
         #!/bin/bash
         set -euo pipefail
