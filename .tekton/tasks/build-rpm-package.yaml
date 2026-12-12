@@ -91,8 +91,8 @@ spec:
         done
     - name: build
       computeResources:
-        requests: {cpu: "$(params.CPU_REQUEST)", memory: "$(params.MEMORY_REQUEST)"}
-        limits: {cpu: "$(params.CPU_LIMIT)", memory: "$(params.MEMORY_LIMIT)"}
+        requests: {cpu: "2", memory: 8Gi}
+        limits: {cpu: "8", memory: 32Gi}
       image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
       workingDir: $(workspaces.source.path)
       securityContext:
