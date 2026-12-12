@@ -1,9 +1,9 @@
 # Generated: full-run PipelineRuns, one per package (400 total, split
 # across 4 files of 100: PaC only read the first ~512KB / 166 docs of
-# the single 1.3MB file, so 234 packages never triggered). Succeeded
-# packages omit .tekton/** from on-path-change for the 2026-12-12
-# rerun so the push triggers only failed + never-triggered packages;
-# restore .tekton/** for all when regenerating.
+# the single 1.3MB file, so 234 packages never triggered).
+# on-path-change omits .tekton/** on the trial branch so pushes do
+# not retrigger the whole set; use PaC /test <name> for selective
+# runs and restore .tekton/** for all when regenerating.
 ---
 # Generated-style per-package PipelineRun (Hummingbird renders these from
 # konflux-templates + ci/package-overrides.yaml via `make generate`;
@@ -1815,7 +1815,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/adwaita-fonts/**, tools/**, config/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/adwaita-fonts/*.spec, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
@@ -2515,7 +2515,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/appstream/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/appstream/**, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
@@ -2815,7 +2815,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/bluez/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/bluez/**, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
@@ -3515,7 +3515,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/containerd/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/containerd/**, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
@@ -4615,7 +4615,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/evolution-data-server/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/evolution-data-server/**, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
@@ -5115,7 +5115,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/ffmpeg/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/ffmpeg/**, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
@@ -6515,7 +6515,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/gdk-pixbuf2/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/gdk-pixbuf2/**, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
@@ -6915,7 +6915,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/git/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/git/**, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
@@ -7015,7 +7015,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/gjs/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/gjs/**, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
@@ -7515,7 +7515,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/gnome-control-center/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/gnome-control-center/**, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
@@ -7715,7 +7715,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/gnome-initial-setup/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/gnome-initial-setup/**, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
@@ -8315,7 +8315,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/gnome-shell/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/gnome-shell/**, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
@@ -9715,7 +9715,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/gstreamer1-plugins-bad-free/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/gstreamer1-plugins-bad-free/**, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
@@ -9815,7 +9815,7 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-event: "[pull_request]"
     pipelinesascode.tekton.dev/on-target-branch: "[main]"
-    pipelinesascode.tekton.dev/on-path-change: "[packages/gstreamer1-plugins-base/**, tools/**, config/**, .tekton/**]"
+    pipelinesascode.tekton.dev/on-path-change: "[packages/gstreamer1-plugins-base/**, tools/**, config/**]"
     pipelinesascode.tekton.dev/cancel-in-progress: "true"
     pipelinesascode.tekton.dev/task: ".tekton/tasks/build-rpm-package.yaml"
   labels:
