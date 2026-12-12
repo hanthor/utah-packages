@@ -95,7 +95,13 @@ spec:
         ln -sfn "$PWD/packages" /packages
         ln -sfn "$PWD/config" /repos
         ln -sfn "$PWD/tools" /tools
-        if [ -d "$(workspaces.cache.path)" ]; then mkdir -p "$(workspaces.cache.path)/containers" "$(workspaces.cache.path)/cache"; ln -sfn "$(workspaces.cache.path)/containers" work/containers; ln -sfn "$(workspaces.cache.path)/cache" work/cache; fi
+        # Shared cache PVC: containers storage is shared across runs
+        # (bootstrap image pulled once); work/cache is per-package
+        # because hermetic_build.sh writes root/humtag/disttag there
+        # and disttag carries the per-package DIST_BUMP -- sharing it
+        # across concurrent builds races. rm first: ln -sfn into an
+        # existing directory nests the link instead of replacing it.
+        if [ -d "$(workspaces.cache.path)" ]; then mkdir -p "$(workspaces.cache.path)/containers" "$(workspaces.cache.path)/pkg-cache/$PACKAGE"; rm -rf work/containers work/cache; ln -sfn "$(workspaces.cache.path)/containers" work/containers; ln -sfn "$(workspaces.cache.path)/pkg-cache/$PACKAGE" work/cache; fi
         ln -sfn "$PWD/work/containers" /var/lib/containers
         ln -sfn "$PWD/work/mock" /var/lib/mock
         # lock: mock resolves BuildRequires -> buildroot_lock.json
