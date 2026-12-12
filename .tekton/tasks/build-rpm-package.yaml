@@ -36,6 +36,9 @@ spec:
   workspaces:
     - name: source
       description: PaC checkout of the fork
+    - name: cache
+      description: Shared build cache (mock/containers), optional
+      optional: true
   results:
     - name: IMAGE_URL
     - name: IMAGE_DIGEST
@@ -92,6 +95,7 @@ spec:
         ln -sfn "$PWD/packages" /packages
         ln -sfn "$PWD/config" /repos
         ln -sfn "$PWD/tools" /tools
+        if [ -d "$(workspaces.cache.path)" ]; then mkdir -p "$(workspaces.cache.path)/containers" "$(workspaces.cache.path)/cache"; ln -sfn "$(workspaces.cache.path)/containers" work/containers; ln -sfn "$(workspaces.cache.path)/cache" work/cache; fi
         ln -sfn "$PWD/work/containers" /var/lib/containers
         ln -sfn "$PWD/work/mock" /var/lib/mock
         # lock: mock resolves BuildRequires -> buildroot_lock.json
