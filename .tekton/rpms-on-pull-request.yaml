@@ -51,6 +51,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -79,6 +80,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -157,6 +159,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -185,6 +188,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -263,6 +267,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -291,6 +296,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -369,6 +375,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -397,6 +404,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -475,6 +483,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -503,6 +512,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -581,6 +591,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -609,6 +620,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -687,6 +699,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -715,6 +728,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -793,6 +807,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -821,6 +836,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -899,6 +915,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -927,6 +944,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -1005,6 +1023,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -1033,6 +1052,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -1111,6 +1131,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -1139,6 +1160,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -1217,6 +1239,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -1245,6 +1268,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -1323,6 +1347,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -1351,6 +1376,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -1429,6 +1455,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -1457,6 +1484,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -1535,6 +1563,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -1563,6 +1592,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -1641,6 +1671,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -1669,6 +1700,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -1747,6 +1779,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -1775,6 +1808,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -1853,6 +1887,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -1881,6 +1916,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -1959,6 +1995,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -1987,6 +2024,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -2065,6 +2103,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -2093,6 +2132,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -2171,6 +2211,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -2199,6 +2240,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -2277,6 +2319,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -2305,6 +2348,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -2383,6 +2427,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -2411,6 +2456,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -2489,6 +2535,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -2517,6 +2564,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -2595,6 +2643,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -2623,6 +2672,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -2701,6 +2751,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -2729,6 +2780,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -2807,6 +2859,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -2835,6 +2888,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -2913,6 +2967,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -2941,6 +2996,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -3019,6 +3075,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -3047,6 +3104,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -3125,6 +3183,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -3153,6 +3212,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -3231,6 +3291,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -3259,6 +3320,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -3337,6 +3399,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -3365,6 +3428,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -3443,6 +3507,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -3471,6 +3536,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -3549,6 +3615,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -3577,6 +3644,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -3655,6 +3723,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -3683,6 +3752,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -3761,6 +3831,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -3789,6 +3860,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -3875,6 +3947,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -3903,6 +3976,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -3981,6 +4055,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -4009,6 +4084,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -4087,6 +4163,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -4115,6 +4192,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -4193,6 +4271,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -4221,6 +4300,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -4299,6 +4379,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -4327,6 +4408,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -4405,6 +4487,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -4433,6 +4516,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -4511,6 +4595,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -4539,6 +4624,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -4617,6 +4703,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -4645,6 +4732,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -4723,6 +4811,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -4751,6 +4840,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -4829,6 +4919,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -4857,6 +4948,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -4935,6 +5027,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -4963,6 +5056,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -5041,6 +5135,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -5069,6 +5164,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -5147,6 +5243,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -5175,6 +5272,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -5253,6 +5351,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -5281,6 +5380,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -5359,6 +5459,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -5387,6 +5488,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -5465,6 +5567,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -5493,6 +5596,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -5579,6 +5683,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -5607,6 +5712,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -5685,6 +5791,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -5713,6 +5820,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -5791,6 +5899,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -5819,6 +5928,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -5897,6 +6007,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -5925,6 +6036,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -6003,6 +6115,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -6031,6 +6144,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -6109,6 +6223,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -6137,6 +6252,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -6215,6 +6331,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -6243,6 +6360,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -6321,6 +6439,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -6349,6 +6468,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -6427,6 +6547,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -6455,6 +6576,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -6533,6 +6655,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -6561,6 +6684,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -6639,6 +6763,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -6667,6 +6792,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -6745,6 +6871,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -6773,6 +6900,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -6851,6 +6979,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -6879,6 +7008,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -6957,6 +7087,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -6985,6 +7116,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -7063,6 +7195,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -7091,6 +7224,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -7169,6 +7303,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -7197,6 +7332,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -7275,6 +7411,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -7303,6 +7440,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -7381,6 +7519,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -7409,6 +7548,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -7495,6 +7635,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -7523,6 +7664,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -7601,6 +7743,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -7629,6 +7772,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -7707,6 +7851,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -7735,6 +7880,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -7813,6 +7959,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -7841,6 +7988,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -7919,6 +8067,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -7947,6 +8096,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -8025,6 +8175,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -8053,6 +8204,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -8131,6 +8283,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -8159,6 +8312,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -8237,6 +8391,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -8265,6 +8420,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -8343,6 +8499,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -8371,6 +8528,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -8449,6 +8607,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -8477,6 +8636,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -8555,6 +8715,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -8583,6 +8744,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -8661,6 +8823,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -8689,6 +8852,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -8767,6 +8931,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -8795,6 +8960,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -8873,6 +9039,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -8901,6 +9068,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -8987,6 +9155,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -9015,6 +9184,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -9093,6 +9263,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -9121,6 +9292,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -9199,6 +9371,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -9227,6 +9400,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -9305,6 +9479,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -9333,6 +9508,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -9411,6 +9587,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -9439,6 +9616,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -9517,6 +9695,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -9545,6 +9724,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -9623,6 +9803,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -9651,6 +9832,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -9729,6 +9911,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -9757,6 +9940,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -9835,6 +10019,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -9863,6 +10048,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -9941,6 +10127,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -9969,6 +10156,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -10047,6 +10235,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -10075,6 +10264,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -10153,6 +10343,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -10181,6 +10372,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -10259,6 +10451,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -10287,6 +10480,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -10365,6 +10559,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -10393,6 +10588,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -10471,6 +10667,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -10499,6 +10696,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source
@@ -10577,6 +10775,7 @@ spec:
         value: $(tasks.build-rpm.results.CHAINS-GIT_COMMIT)
     tasks:
       - name: clone
+        timeout: 2h0m0s
         workspaces:
           - name: output
             workspace: source
@@ -10605,6 +10804,7 @@ spec:
                 cd /tmp/src && git checkout "$(params.revision)"
                 cp -a /tmp/src/. "$(workspaces.output.path)/"
       - name: build-rpm
+        timeout: 3h0m0s
         runAfter: [clone]
         workspaces:
           - name: source

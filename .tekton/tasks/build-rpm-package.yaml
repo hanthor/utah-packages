@@ -159,7 +159,8 @@ spec:
           if [ -n "$KEY" ]; then
             dnf -y -q install oras >/dev/null 2>&1 || true
             mkdir -p /tmp/cache-pull && cd /tmp/cache-pull
-            if oras pull "ghcr.io/$(params.CACHE_OWNER)/utah-packages-cache:$KEY" >/dev/null 2>&1; then
+            echo "cache check: ghcr.io/$(params.CACHE_OWNER)/utah-packages-cache:$KEY"
+            if oras pull "ghcr.io/$(params.CACHE_OWNER)/utah-packages-cache:$KEY"; then
               for layer in *.tar *.tar.gz; do [ -f "$layer" ] && tar -xf "$layer" 2>/dev/null || true; done
               if ls rpms/*.rpm >/dev/null 2>&1; then cp rpms/*.rpm "$OLDPWD/work/result/"; echo true > "$OLDPWD/work/cache-hit"; echo "cache hit: $KEY"; fi
             else echo "cache miss: $KEY"; fi
@@ -170,9 +171,13 @@ spec:
         # build: offline mock build from exactly that lock
         bash /tools/hermetic_build.sh build
         ls -la /work/result
-        # Disk pressure (91% both disks, exit-255 kills): drop mock
-        # chroots/containers before push; result + lock already out.
-        rm -rf work/mock/* work/containers/storage 2>/dev/null || true
+        # Disk pressure: drop this run's mock chroots before push;
+        # result + lock already out. Never rm work/containers/storage:
+        # work/containers is a symlink into the shared cache workspace,
+        # so wiping it deletes podman storage under every concurrent
+        # build (2026-12-13 cohort: 76 lock-clean builds then died
+        # exit 1 in bootstrap with no result log).
+        rm -rf work/mock/* 2>/dev/null || true
     - name: push
       computeResources:
         requests: {cpu: "1", memory: 2Gi}
