@@ -104,6 +104,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -207,6 +208,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -310,6 +312,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -413,6 +416,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -516,6 +520,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -619,6 +624,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -722,6 +728,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -825,6 +832,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -928,6 +936,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -1031,6 +1040,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -1134,6 +1144,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -1237,6 +1248,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -1340,6 +1352,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -1443,6 +1456,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -1546,6 +1560,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -1649,6 +1664,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -1752,6 +1768,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -1855,6 +1872,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -1958,6 +1976,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -2061,6 +2080,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -2164,6 +2184,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -2267,6 +2288,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -2370,6 +2392,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -2473,6 +2496,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -2576,6 +2600,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -2679,6 +2704,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -2782,6 +2808,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -2885,6 +2912,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -2988,6 +3016,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -3091,6 +3120,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -3194,6 +3224,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -3297,6 +3328,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -3400,6 +3432,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -3503,6 +3536,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -3606,6 +3640,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -3709,6 +3744,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -3812,6 +3848,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -3915,6 +3952,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -4018,6 +4056,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -4121,6 +4160,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -4224,6 +4264,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -4327,6 +4368,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -4430,6 +4472,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -4533,6 +4576,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -4636,6 +4680,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -4739,6 +4784,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -4842,6 +4888,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -4945,6 +4992,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -5048,6 +5096,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -5151,6 +5200,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -5254,6 +5304,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -5357,6 +5408,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -5460,6 +5512,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -5563,6 +5616,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -5666,6 +5720,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -5769,6 +5824,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -5872,6 +5928,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -5975,6 +6032,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -6086,6 +6144,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -6189,6 +6248,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -6292,6 +6352,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -6395,6 +6456,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -6506,6 +6568,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -6609,6 +6672,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -6712,6 +6776,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -6815,6 +6880,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -6918,6 +6984,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -7021,6 +7088,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -7124,6 +7192,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -7227,6 +7296,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -7330,6 +7400,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -7433,6 +7504,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -7536,6 +7608,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -7639,6 +7712,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -7742,6 +7816,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -7845,6 +7920,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -7948,6 +8024,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -8051,6 +8128,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -8154,6 +8232,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -8257,6 +8336,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -8360,6 +8440,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -8471,6 +8552,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -8582,6 +8664,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -8685,6 +8768,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -8788,6 +8872,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -8891,6 +8976,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -8994,6 +9080,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -9097,6 +9184,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -9200,6 +9288,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -9303,6 +9392,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -9406,6 +9496,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -9509,6 +9600,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -9612,6 +9704,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -9715,6 +9808,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -9818,6 +9912,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -9921,6 +10016,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -10024,6 +10120,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -10127,6 +10224,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -10230,6 +10328,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
@@ -10333,6 +10432,7 @@ spec:
       volumeClaimTemplate:
         spec:
           accessModes: [ReadWriteOnce]
+          storageClassName: konflux-scratch
           resources:
             requests:
               storage: 20Gi
