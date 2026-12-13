@@ -22,6 +22,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libldac-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -126,6 +128,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libmanette-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -230,6 +234,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libnfs-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -334,6 +340,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libnice-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -438,6 +446,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libnma-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -542,6 +552,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libnotify-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -646,6 +658,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libnvme-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -750,6 +764,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libogg-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -854,6 +870,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: liboping-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -958,6 +976,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libpcap-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -1062,6 +1082,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libpciaccess-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -1166,6 +1188,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libphonenumber-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -1270,6 +1294,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libplist-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -1374,6 +1400,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libportal-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -1478,6 +1506,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libppd-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -1582,6 +1612,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libproxy-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -1686,6 +1718,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libratbag-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -1790,6 +1824,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: librsvg2-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -1894,6 +1930,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libsass-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -1998,6 +2036,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libsecret-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -2102,6 +2142,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libshout-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -2206,6 +2248,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libsndfile-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -2310,6 +2354,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libsoup3-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -2414,6 +2460,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libtalloc-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -2518,6 +2566,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libtdb-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -2622,6 +2672,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libtevent-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -2726,6 +2778,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libthai-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -2830,6 +2884,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libtheora-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -2934,6 +2990,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libusbmuxd-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -3038,6 +3096,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libva-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -3142,6 +3202,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libva-utils-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -3246,6 +3308,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libvdpau-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -3350,6 +3414,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libvisual-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -3454,6 +3520,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libvorbis-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -3558,6 +3626,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libvpl-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -3662,6 +3732,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libvpx-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -3766,6 +3838,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libwacom-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -3870,6 +3944,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libx86emu-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -3974,6 +4050,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libxcvt-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -4078,6 +4156,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libxkbfile-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -4182,6 +4262,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libxmlb-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -4286,6 +4368,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: libxshmfence-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -4390,6 +4474,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: linux-atm-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -4494,6 +4580,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: linux-firmware-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -4598,6 +4686,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: livesys-scripts-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -4702,6 +4792,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: lm-sensors-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -4806,6 +4898,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: localsearch-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -4910,6 +5004,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: lpcnetfreedv-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -5014,6 +5110,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: lttng-ust-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -5118,6 +5216,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: malcontent-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -5222,6 +5322,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: malcontent-bootstrap-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -5326,6 +5428,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: mdadm-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -5430,6 +5534,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: mesa-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -5534,6 +5640,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: mesa-demos-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -5638,6 +5746,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: mesa-libglu-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -5742,6 +5852,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: microcode-ctl-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -5846,6 +5958,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: mobile-broadband-provider-info-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -5950,6 +6064,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: mozc-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -6054,6 +6170,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: mozjs140-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -6166,6 +6284,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: mpg123-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -6270,6 +6390,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: msgraph-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -6374,6 +6496,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: mtdev-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -6478,6 +6602,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: mutter-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -6590,6 +6716,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: nautilus-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -6694,6 +6822,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: nautilus-python-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -6798,6 +6928,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: noopenh264-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -6902,6 +7034,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: ntfs-3g-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -7006,6 +7140,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: openapv-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -7110,6 +7246,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: opencore-amr-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -7214,6 +7352,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: openjpeg-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -7318,6 +7458,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: openrgb-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -7422,6 +7564,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: opus-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -7526,6 +7670,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: orc-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -7630,6 +7776,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: pango-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -7734,6 +7882,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: parted-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -7838,6 +7988,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: passim-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -7942,6 +8094,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: pciutils-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -8046,6 +8200,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: pipewire-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -8150,6 +8306,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: pipewire-libs-extra-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -8254,6 +8412,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: pixman-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -8358,6 +8518,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: ppp-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -8462,6 +8624,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: protobuf-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -8574,6 +8738,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: protobuf3-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -8686,6 +8852,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: pulseaudio-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -8790,6 +8958,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: pycairo-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -8894,6 +9064,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: python-annotated-types-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -8998,6 +9170,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: python-argcomplete-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -9102,6 +9276,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: python-dasbus-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -9206,6 +9382,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: python-dbus-next-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -9310,6 +9488,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: python-distro-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -9414,6 +9594,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: python-evdev-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -9518,6 +9700,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: python-pam-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -9622,6 +9806,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: python-psutil-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -9726,6 +9912,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: python-pydantic-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -9830,6 +10018,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: python-pydantic-core-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -9934,6 +10124,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: python-typing-inspection-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -10038,6 +10230,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: re2-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -10142,6 +10336,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: rest-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -10246,6 +10442,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: rtkit-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -10350,6 +10548,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: runc-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"

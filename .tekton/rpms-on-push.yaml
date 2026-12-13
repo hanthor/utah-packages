@@ -18,6 +18,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: adwaita-icon-theme-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -112,6 +114,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: color-filesystem-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
@@ -206,6 +210,8 @@ metadata:
     appstudio.openshift.io/application: utah-packages-main
     appstudio.openshift.io/component: adwaita-fonts-main
 spec:
+  timeouts:
+    pipeline: 4h0m0s
   params:
     - name: git-url
       value: "{{ repo_url }}"
