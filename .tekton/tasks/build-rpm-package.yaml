@@ -44,6 +44,14 @@ spec:
       default: "4"
     - name: MEMORY_LIMIT
       default: 16Gi
+    - name: CACHE_ENABLED
+      description: "1 to consult GHCR content-hash RPM cache (NOOP-SKIP)"
+      default: "1"
+    - name: CACHE_OWNER
+      description: GHCR owner of utah-packages-cache
+      default: projectbluefin
+    - name: CACHE_SALT
+      default: 
   workspaces:
     - name: source
       description: PaC checkout of the fork
@@ -55,6 +63,7 @@ spec:
     - name: IMAGE_DIGEST
     - name: CHAINS-GIT_URL
     - name: CHAINS-GIT_COMMIT
+    - name: CACHE_HIT
   volumes:
     - name: registry-auth
       secret:
@@ -62,6 +71,13 @@ spec:
         items:
           - key: .dockerconfigjson
             path: config.json
+    - name: ghcr-token
+      secret:
+        secretName: ghcr-cache-token
+        optional: true
+        items:
+          - key: token
+            path: token
   steps:
     # Step image pin mirrors config/buildroot-image at draft time
     # (2026-12-11). The build itself reads the pin from the checkout;
@@ -91,8 +107,8 @@ spec:
         done
     - name: build
       computeResources:
-        requests: {cpu: "2", memory: 8Gi}
-        limits: {cpu: "8", memory: 32Gi}
+        requests: {cpu: "2", memory: 8Gi, ephemeral-storage: 10Gi}
+        limits: {cpu: "4", memory: 16Gi, ephemeral-storage: 30Gi}
       image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
       workingDir: $(workspaces.source.path)
       securityContext:
@@ -131,10 +147,32 @@ spec:
         ln -sfn "$PWD/work/containers" /var/lib/containers
         ln -sfn "$PWD/work/mock" /var/lib/mock
         # lock: mock resolves BuildRequires -> buildroot_lock.json
-        # build: offline mock build from exactly that lock
         bash /tools/hermetic_build.sh lock
+        # Content-hash cache check (NOOP-SKIP.md): same key as GitHub
+        # hermetic lane. Exclusions mirror build-stage.yml: flaky_check
+        # packages never hit; CACHE_ENABLED=0 disables.
+        echo false > work/cache-hit
+        if [ "$(params.CACHE_ENABLED)" = "1" ] && [ -z "$FLAKY_CHECK" ]; then
+          BUILDROOT_DIGEST="$(printf '%s' "$BOOTSTRAP_IMAGE" | sed -n 's/.*@//p')"
+          KEY="$(python3 tools/package_cache_key.py "$PACKAGE" --buildroot-digest "$BUILDROOT_DIGEST" --disttag "$(cat work/cache/disttag)" --resolved-root work/cache/root --salt "hermetic$(params.CACHE_SALT)" || true)"
+          echo "$KEY" > work/cache-key
+          if [ -n "$KEY" ]; then
+            dnf -y -q install oras >/dev/null 2>&1 || true
+            mkdir -p /tmp/cache-pull && cd /tmp/cache-pull
+            if oras pull "ghcr.io/$(params.CACHE_OWNER)/utah-packages-cache:$KEY" >/dev/null 2>&1; then
+              for layer in *.tar *.tar.gz; do [ -f "$layer" ] && tar -xf "$layer" 2>/dev/null || true; done
+              if ls rpms/*.rpm >/dev/null 2>&1; then cp rpms/*.rpm "$OLDPWD/work/result/"; echo true > "$OLDPWD/work/cache-hit"; echo "cache hit: $KEY"; fi
+            else echo "cache miss: $KEY"; fi
+            cd "$OLDPWD"
+          fi
+        fi
+        if [ "$(cat work/cache-hit)" = "true" ]; then ls -la /work/result; exit 0; fi
+        # build: offline mock build from exactly that lock
         bash /tools/hermetic_build.sh build
         ls -la /work/result
+        # Disk pressure (91% both disks, exit-255 kills): drop mock
+        # chroots/containers before push; result + lock already out.
+        rm -rf work/mock/* work/containers/storage 2>/dev/null || true
     - name: push
       computeResources:
         requests: {cpu: "1", memory: 2Gi}
@@ -155,6 +193,9 @@ spec:
       volumeMounts:
         - name: registry-auth
           mountPath: /root/.docker
+          readOnly: true
+        - name: ghcr-token
+          mountPath: /etc/ghcr
           readOnly: true
       script: |
         #!/bin/bash
@@ -183,3 +224,11 @@ spec:
         printf '%s' "$DIGEST" > "$(results.IMAGE_DIGEST.path)"
         printf '%s' "$GIT_URL" > "$(results.CHAINS-GIT_URL.path)"
         printf '%s' "$GIT_COMMIT" > "$(results.CHAINS-GIT_COMMIT.path)"
+        printf '%s' "$(cat ../cache-hit 2>/dev/null || echo false)" > "$(results.CACHE_HIT.path)"
+        # Publish to GHCR cache on miss when a token is mounted
+        # (optional secret ghcr-token, key token); best-effort only.
+        if [ "$(cat ../cache-hit 2>/dev/null)" != "true" ] && [ -s /etc/ghcr/token ] && [ -s ../cache-key ]; then
+          KEY="$(cat ../cache-key)"
+          mkdir -p /tmp/cache-push/rpms && cp *.rpm /tmp/cache-push/rpms/
+          (cd /tmp/cache-push && oras push --disable-path-validation "ghcr.io/$(params.CACHE_OWNER)/utah-packages-cache:$KEY" rpms:application/vnd.utah.rpm-cache.v1 >/dev/null 2>&1 && echo "cache published: $KEY") || echo "cache publish skipped/failed (non-fatal)"
+        fi
