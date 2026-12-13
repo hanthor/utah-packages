@@ -51,7 +51,7 @@ spec:
       description: GHCR owner of utah-packages-cache
       default: projectbluefin
     - name: CACHE_SALT
-      default: 
+      default: ""
   workspaces:
     - name: source
       description: PaC checkout of the fork
