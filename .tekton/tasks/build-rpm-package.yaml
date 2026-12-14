@@ -43,7 +43,7 @@ spec:
     - name: CPU_LIMIT
       default: "4"
     - name: MEMORY_LIMIT
-      default: 16Gi
+      default: 24Gi
     - name: CACHE_ENABLED
       description: "1 to consult GHCR content-hash RPM cache (NOOP-SKIP)"
       default: "1"
@@ -107,8 +107,8 @@ spec:
         done
     - name: build
       computeResources:
-        requests: {cpu: "2", memory: 8Gi, ephemeral-storage: 10Gi}
-        limits: {cpu: "4", memory: 16Gi, ephemeral-storage: 30Gi}
+        requests: {cpu: "$(params.CPU_REQUEST)", memory: "$(params.MEMORY_REQUEST)", ephemeral-storage: 10Gi}
+        limits: {cpu: "$(params.CPU_LIMIT)", memory: "$(params.MEMORY_LIMIT)", ephemeral-storage: 30Gi}
       image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
       workingDir: $(workspaces.source.path)
       securityContext:

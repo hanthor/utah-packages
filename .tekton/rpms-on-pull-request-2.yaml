@@ -1286,6 +1286,10 @@ spec:
         params:
           - name: PACKAGE
             value: highway
+          - name: CPU_LIMIT
+            value: "8"
+          - name: MEMORY_LIMIT
+            value: 32Gi
           - name: OUTPUT_IMAGE
             value: $(params.output-image)
           - name: IMAGE_TAG
@@ -3770,6 +3774,10 @@ spec:
         params:
           - name: PACKAGE
             value: jpegxl
+          - name: CPU_LIMIT
+            value: "8"
+          - name: MEMORY_LIMIT
+            value: 32Gi
           - name: OUTPUT_IMAGE
             value: $(params.output-image)
           - name: IMAGE_TAG
