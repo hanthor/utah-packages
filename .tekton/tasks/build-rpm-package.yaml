@@ -106,9 +106,13 @@ spec:
           echo "fetch-source attempt $attempt failed; retrying" >&2; sleep 15
         done
     - name: build
+      # Limits sized for the heaviest packages (webkitgtk/protobuf):
+      # PaC rejects $(params.*) in computeResources quantities, so the
+      # CPU_LIMIT/MEMORY_LIMIT params cannot be wired here; requests
+      # stay small so scheduling concurrency is unchanged.
       computeResources:
-        requests: {cpu: "$(params.CPU_REQUEST)", memory: "$(params.MEMORY_REQUEST)", ephemeral-storage: 10Gi}
-        limits: {cpu: "$(params.CPU_LIMIT)", memory: "$(params.MEMORY_LIMIT)", ephemeral-storage: 30Gi}
+        requests: {cpu: "2", memory: 8Gi, ephemeral-storage: 10Gi}
+        limits: {cpu: "8", memory: 32Gi, ephemeral-storage: 30Gi}
       image: ghcr.io/projectbluefin/utah-buildroot:44-20261207-d613f2b4a018@sha256:5147fe3f523475c849df0be2ddeef51f29730e4a1a7f0aeaf2578fa15ea4e7dc
       workingDir: $(workspaces.source.path)
       securityContext:
