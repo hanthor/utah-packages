@@ -45,10 +45,22 @@ spec:
     - name: MEMORY_LIMIT
       default: 24Gi
     - name: CACHE_ENABLED
-      description: "1 to consult GHCR content-hash RPM cache (NOOP-SKIP)"
+      description: "1 to consult content-hash RPM cache (NOOP-SKIP)"
+      default: "1"
+    - name: CACHE_REGISTRY
+      description: >-
+        Primary cache repository, no tag. Default is the local zot
+        registry on karnataka (in-cluster, no auth, no GHCR token
+        needed; James 2026-12-17). Override for another registry.
+      default: zot.default-tenant.svc.cluster.local:5000/utah-packages-cache
+    - name: CACHE_PLAIN_HTTP
+      description: "1 if CACHE_REGISTRY serves plain HTTP (local zot)"
       default: "1"
     - name: CACHE_OWNER
-      description: GHCR owner of utah-packages-cache
+      description: >-
+        GHCR owner of utah-packages-cache. Optional fallback only,
+        consulted/published to only when a ghcr-cache-token secret
+        is mounted; never required.
       default: projectbluefin
     - name: CACHE_SALT
       default: ""
@@ -117,6 +129,10 @@ spec:
       workingDir: $(workspaces.source.path)
       securityContext:
         privileged: true
+      volumeMounts:
+        - name: ghcr-token
+          mountPath: /etc/ghcr
+          readOnly: true
       env:
         - name: PACKAGE
           value: $(params.PACKAGE)
@@ -163,8 +179,11 @@ spec:
           if [ -n "$KEY" ]; then
             dnf -y -q install oras >/dev/null 2>&1 || true
             mkdir -p /tmp/cache-pull && cd /tmp/cache-pull
-            echo "cache check: ghcr.io/$(params.CACHE_OWNER)/utah-packages-cache:$KEY"
-            if oras pull "ghcr.io/$(params.CACHE_OWNER)/utah-packages-cache:$KEY"; then
+            # Local cache first (zot in-cluster, no auth). GHCR is an
+            # optional fallback, only when a token secret is mounted.
+            PLAIN=""; [ "$(params.CACHE_PLAIN_HTTP)" = "1" ] && PLAIN="--plain-http"
+            echo "cache check: $(params.CACHE_REGISTRY):$KEY"
+            if oras pull $PLAIN "$(params.CACHE_REGISTRY):$KEY" || { [ -s /etc/ghcr/token ] && oras pull "ghcr.io/$(params.CACHE_OWNER)/utah-packages-cache:$KEY"; }; then
               for layer in *.tar *.tar.gz; do [ -f "$layer" ] && tar -xf "$layer" 2>/dev/null || true; done
               if ls rpms/*.rpm >/dev/null 2>&1; then cp rpms/*.rpm "$OLDPWD/work/result/"; echo true > "$OLDPWD/work/cache-hit"; echo "cache hit: $KEY"; fi
             else echo "cache miss: $KEY"; fi
@@ -234,10 +253,15 @@ spec:
         printf '%s' "$GIT_URL" > "$(results.CHAINS-GIT_URL.path)"
         printf '%s' "$GIT_COMMIT" > "$(results.CHAINS-GIT_COMMIT.path)"
         printf '%s' "$(cat ../cache-hit 2>/dev/null || echo false)" > "$(results.CACHE_HIT.path)"
-        # Publish to GHCR cache on miss when a token is mounted
-        # (optional secret ghcr-token, key token); best-effort only.
-        if [ "$(cat ../cache-hit 2>/dev/null)" != "true" ] && [ -s /etc/ghcr/token ] && [ -s ../cache-key ]; then
+        # Publish to local cache on miss (zot in-cluster, no auth,
+        # no GHCR token needed); best-effort only, never fails build.
+        # GHCR publish only as optional extra when token mounted.
+        if [ "$(cat ../cache-hit 2>/dev/null)" != "true" ] && [ -s ../cache-key ]; then
           KEY="$(cat ../cache-key)"
           mkdir -p /tmp/cache-push/rpms && cp *.rpm /tmp/cache-push/rpms/
-          (cd /tmp/cache-push && oras push --disable-path-validation "ghcr.io/$(params.CACHE_OWNER)/utah-packages-cache:$KEY" rpms:application/vnd.utah.rpm-cache.v1 >/dev/null 2>&1 && echo "cache published: $KEY") || echo "cache publish skipped/failed (non-fatal)"
+          PLAIN=""; [ "$(params.CACHE_PLAIN_HTTP)" = "1" ] && PLAIN="--plain-http"
+          (cd /tmp/cache-push && oras push $PLAIN --disable-path-validation "$(params.CACHE_REGISTRY):$KEY" rpms:application/vnd.utah.rpm-cache.v1 >/dev/null 2>&1 && echo "cache published (local): $KEY") || echo "local cache publish skipped/failed (non-fatal)"
+          if [ -s /etc/ghcr/token ]; then
+            (cd /tmp/cache-push && oras push --disable-path-validation "ghcr.io/$(params.CACHE_OWNER)/utah-packages-cache:$KEY" rpms:application/vnd.utah.rpm-cache.v1 >/dev/null 2>&1 && echo "cache published (ghcr fallback): $KEY") || echo "ghcr cache publish skipped/failed (non-fatal)"
+          fi
         fi
