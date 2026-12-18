@@ -141,6 +141,23 @@ spec:
       script: |
         #!/bin/bash
         set -euo pipefail
+        # Failure-path log dump: failed pods are pruned, so without this the
+        # PipelineRun record carries nothing but "exit 1" and repeat build
+        # failures (#1540 device-mapper-persistent-data, #1539 containerd)
+        # cannot be root-caused. trap ERR fires only on an unhandled failure;
+        # the success path is untouched.
+        dump_build_logs() {
+          echo "===== failure context: PACKAGE=$PACKAGE DIST_BUMP=${DIST_BUMP:-} BOOTSTRAP_IMAGE=${BOOTSTRAP_IMAGE:-} BUILDROOT_ICU77=${BUILDROOT_ICU77:-} FLAKY_CHECK=${FLAKY_CHECK:-} ====="
+          df -h /work 2>/dev/null || true
+          ls -la /work/result /work/hermetic/lock "/work/reports/check/$PACKAGE" 2>/dev/null || true
+          local f
+          for f in /work/hermetic/lock/*.log /work/result/*.log "/work/reports/check/$PACKAGE"/*.log; do
+            [ -f "$f" ] || continue
+            echo "===== $f (last 150 lines) ====="
+            tail -150 "$f" || true
+          done
+        }
+        trap dump_build_logs ERR
         # Same env/mount contract as build-stage.yml's hermetic lane.
         # FACTORY_REPO: factory tree extracted once by prep job into
         # cache workspace subPath factory/ (digest-pinned, read-only
